@@ -41,34 +41,50 @@ Sentinel/
 ├── .gitattributes    # Repository file formatting rules
 ├── .gitignore        # Git exclusion rules
 ├── CMakeLists.txt    # Build configuration
+├── dev               # Bash development CLI
 └── README.md         # Project documentation
 ```
 
-## Build and Execution
+## Development CLI
 
-Run the following commands from the project root.
+Sentinel provides a Bash development CLI to simplify common development
+operations.
 
-### Configure
+| Command | Description |
+| --- | --- |
+| `./dev build` | Configure and compile the application. |
+| `./dev run` | Execute the compiled application. |
+| `./dev clean` | Remove compiled build artifacts. |
+| `./dev rebuild` | Clean and recompile the application. |
+
+The `clean` and `rebuild` commands require an existing CMake
+build configuration. Execute `./dev build` first on a fresh clone.
+
+### Optional Alias
+
+To invoke the CLI without the `./` prefix, add the following to
+`~/.bash_aliases`:
 
 ```bash
-cmake -S . -B build -G Ninja
+alias dev='./dev'
 ```
 
-### Build
+Reload the Bash configuration using `source ~/.bashrc`.
+
+Commands can then be executed directly from the project root using
+`dev build`, `dev run`, `dev clean`, and `dev rebuild`.
+
+### Syntax Validation
+
+Validate the CLI script without executing its operations:
 
 ```bash
-cmake --build build
-```
-
-### Run
-
-```bash
-./build/Sentinel
+bash -n dev
 ```
 
 ## Project Status
 
-**Current Phase:** Development foundation established.
+**Current Phase:** Application development - diagnostic logging.
 
 ### Completed
 
@@ -80,10 +96,10 @@ cmake --build build
 - [x] Implement application entry point.
 - [x] Verify successful compilation and execution.
 - [x] Establish repository formatting standards.
+- [x] Implement Bash development CLI.
 
 ### Development Roadmap
 
-- [ ] Implement Bash development CLI.
 - [ ] Implement persistent diagnostic logging.
 - [ ] Implement sensor data models.
 - [ ] Implement simulated telemetry generation.

@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+
+# Sentinel development CLI
+# Provides commands for building, running, and testing the application.
+
+# Resolve the project root from the script's location.
+PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)" || exit 1
+
+# Ensure all operations execute from the project root.
+cd -- "$PROJECT_ROOT" || exit 1
+
+# Configure and compile the Sentinel application.
+build() {
+    echo "Building Sentinel..."
+
+    cmake -S . -B build -G Ninja &&
+    cmake --build build
+}
+
+# Execute the Sentinel application.
+run() {
+    # Verify the application has been built and is executable.
+    if [[ ! -x ./build/Sentinel ]]; then
+        echo "Error: Sentinel executable not found or not executable."
+        echo "Execute './dev build' first."
+        exit 1
+    fi
+
+    echo "Running Sentinel..."
+    ./build/Sentinel
+}
+
+# Remove compiled build artifacts.
+clean() {
+    # Verify the build directory has been configured by CMake.
+        if [[ ! -f ./build/CMakeCache.txt ]]; then
+            echo "Error: CMake build directory is not configured."
+            echo "Execute './dev build' first."
+            exit 1
+        fi
+
+        echo "Cleaning build artifacts..."
+
+        # Remove compiled artifacts using the build system.
+        cmake --build build --target clean
+}
+
+# Rebuild the Sentinel application by cleaning and then building.
+rebuild() {
+    echo "Rebuilding Sentinel..."
+
+    clean &&
+    build
+}
+
+# Route the requested command to its corresponding operation.
+case "$1" in
+    build)
+        build
+        ;;
+    run)
+        run
+        ;;
+    clean)
+        clean
+        ;;
+    rebuild)
+        rebuild
+        ;;
+    *)
+        echo "Usage: ./dev {build|run|clean|rebuild}"
+        exit 1
+        ;;
+esac
