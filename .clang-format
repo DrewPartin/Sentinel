@@ -1,0 +1,34 @@
+# Sentinel C++ formatting standards.
+BasedOnStyle: LLVM
+
+# Include ordering.
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
+
+# Indentation and whitespace.
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+
+# Line wrapping and alignment.
+ColumnLimit: 0
+AlignAfterOpenBracket: DontAlign
+
+# Brace placement and control flow.
+BreakBeforeBraces: Custom
+BraceWrapping:
+  BeforeCatch: true
+  BeforeElse: true
+
+# Single-line statement and block formatting.
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: true
+
+# Comment formatting and alignment.
+AlignTrailingComments: true
+SpacesBeforeTrailingComments: 2
+ReflowComments: false

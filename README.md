@@ -32,17 +32,24 @@ Sentinel is a C++ sensor telemetry and diagnostics system designed to simulate t
 
 ```text
 Sentinel/
-├── src/              # C++ implementation files
-├── include/          # C++ header files
-├── tests/            # Automated tests
-├── docs/             # Technical documentation
-├── build/            # Generated build artifacts (not tracked)
-├── .vscode/          # Workspace configuration
-├── .gitattributes    # Repository file formatting rules
-├── .gitignore        # Git exclusion rules
-├── CMakeLists.txt    # Build configuration
-├── dev               # Bash development CLI
-└── README.md         # Project documentation
+├── .vscode/
+│   └── settings.json
+├── build/
+├── docs/
+├── include/
+│   └── Logger.h
+├── logs/
+│   └── sentinel.log
+├── src/
+│   ├── Logger.cpp
+│   └── main.cpp
+├── tests/
+├── .clang-format
+├── .gitattributes
+├── .gitignore
+├── CMakeLists.txt
+├── dev
+└── README.md
 ```
 
 ## Development CLI
@@ -82,9 +89,62 @@ Validate the CLI script without executing its operations:
 bash -n dev
 ```
 
+## Diagnostic Logging
+
+Sentinel implements a thread-safe diagnostic logging system that records
+application events to both a persistent log file and the console.
+
+### Features
+
+- Automatic log directory and file creation.
+- Persistent, append-only diagnostic logging.
+- ISO 8601 UTC timestamps with millisecond precision.
+- Configurable minimum severity level.
+- Configurable console output.
+- Severity-based console color formatting.
+- Mutex-protected logging across concurrent threads.
+- Immediate flushing of diagnostic entries.
+
+### Severity Levels
+
+| Level | Console Color | Purpose |
+| --- | --- | --- |
+| DEBUG | Gray | Detailed diagnostic information |
+| INFO | Default | Normal application operations |
+| WARNING | Yellow | Abnormal but recoverable conditions |
+| ERROR | Red | Operation failures |
+| CRITICAL | White on red | Severe system failures |
+
+The default minimum severity level is INFO, with console output enabled.
+
+### Log Format
+
+Each diagnostic entry contains a UTC timestamp, severity level,
+component name, and descriptive message.
+
+```text
+2026-12-15T04:07:07.701Z [INFO] [System] Sentinel initializing...
+```
+
+Diagnostic logs are stored in `logs/sentinel.log` and excluded from
+version control.
+
+### Validation
+
+The logging system has been manually validated for severity filtering,
+persistent storage, append behavior, console configuration, and
+concurrent access.
+
+Concurrent logging was tested using three threads generating 100
+events each. All 300 events were recorded without missing or
+duplicate event numbers.
+
+Thread synchronization applies to workers sharing the same Logger
+instance. Automated testing will be introduced in a future milestone.
+
 ## Project Status
 
-**Current Phase:** Application development - diagnostic logging.
+**Current Phase:** Application development - sensor data modeling.
 
 ### Completed
 
@@ -97,10 +157,15 @@ bash -n dev
 - [x] Verify successful compilation and execution.
 - [x] Establish repository formatting standards.
 - [x] Implement Bash development CLI.
+- [x] Establish automated C++ formatting standards.
+- [x] Implement persistent diagnostic logging.
+- [x] Implement configurable severity filtering and console output.
+- [x] Implement thread-safe diagnostic logging.
+- [x] Validate diagnostic logging functionality and concurrent access.
 
 ### Development Roadmap
 
-- [ ] Implement persistent diagnostic logging.
+- [ ] Implement diagnostic log cleanup command.
 - [ ] Implement sensor data models.
 - [ ] Implement simulated telemetry generation.
 - [ ] Implement sensor data validation.
@@ -110,3 +175,4 @@ bash -n dev
 - [ ] Configure GitHub Actions CI pipeline.
 - [ ] Introduce concurrent telemetry processing.
 - [ ] Integrate ESP32 hardware.
+- [ ] Develop a standalone diagnostic log viewer.
